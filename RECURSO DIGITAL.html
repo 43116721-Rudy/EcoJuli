@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoJuli Integral | Prototipo</title>
+  <style>
+    :root{
+      --verde:#2e7d32;
+      --negro:#263238;
+      --marron:#8d6e63;
+      --rojo:#c62828;
+      --azul:#0d47a1;
+      --celeste:#00acc1;
+      --gris:#f4f7f8;
+      --texto:#1f2937;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--gris);color:var(--texto);line-height:1.5}
+    header{background:linear-gradient(135deg,var(--azul),var(--celeste));color:#fff;padding:32px 18px}
+    .wrap{max-width:1100px;margin:0 auto}
+    h1,h2,h3{margin:0 0 12px}
+    .tag{display:inline-block;background:rgba(255,255,255,.18);padding:8px 14px;border-radius:20px;font-size:14px;margin-bottom:12px}
+    .hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:center}
+    .card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 25px rgba(0,0,0,.08);margin:18px 0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+    .waste{color:#fff;border-radius:14px;padding:18px;min-height:170px}
+    .verde{background:var(--verde)} .negro{background:var(--negro)} .marron{background:var(--marron)} .rojo{background:var(--rojo)}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+    .step{background:#fff;border-radius:14px;padding:18px;border-top:6px solid var(--celeste);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+    .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;font-weight:bold;margin-bottom:8px}
+    .two{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    label{font-weight:bold;font-size:14px;display:block;margin-top:10px}
+    input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cfd8dc;border-radius:10px;margin-top:6px;font:inherit}
+    button{margin-top:14px;background:var(--azul);color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+    button:hover{opacity:.95}
+    .obs-list{padding-left:18px}
+    .muted{color:#546e7a;font-size:14px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#e3f2fd;color:var(--azul);font-weight:bold;font-size:12px;margin:4px 4px 0 0}
+    footer{padding:28px 18px;text-align:center;color:#546e7a}
+    .sim-result{margin-top:12px;padding:12px;border-radius:10px;background:#eef7ff;border-left:5px solid var(--celeste)}
+    @media(max-width:800px){
+      .hero-grid,.two{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="tag">EcoJuli Integral · Prototipo académico de orientación ambiental</div>
+        <h1>Gestión sostenible de residuos sólidos en el IES Público Juli</h1>
+        <p>Este prototipo orienta a la comunidad educativa sobre cómo clasificar residuos, acceder a una guía ambiental mediante código QR y registrar observaciones para mejorar el sistema.</p>
+        <span class="badge">Educación ambiental</span>
+        <span class="badge">Participación</span>
+        <span class="badge">Tecnología accesible</span>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,.95)">
+        <h3>Objetivo del prototipo</h3>
+        <p>Facilitar la segregación responsable de residuos mediante estaciones ecológicas, guía digital y un formulario de retroalimentación.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>1. Clasificación de residuos</h2>
+      <p class="muted">Referencia visual para la estación ecológica piloto.</p>
+      <div class="cards">
+        <div class="waste verde">
+          <h3>Verde · Aprovechables</h3>
+          <p>Papel, cartón, botellas plásticas limpias, latas y envases reciclables.</p>
+        </div>
+        <div class="waste negro">
+          <h3>Negro · No aprovechables</h3>
+          <p>Envolturas no reciclables, papel sucio, tecnopor contaminado y residuos mixtos.</p>
+        </div>
+        <div class="waste marron">
+          <h3>Marrón · Orgánicos</h3>
+          <p>Restos de frutas, cáscaras, residuos de comida y hojas secas.</p>
+        </div>
+        <div class="waste rojo">
+          <h3>Rojo · Peligrosos</h3>
+          <p>Pilas, baterías y residuos que requieren un manejo especial. No manipular durante la prueba.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. ¿Cómo funciona EcoJuli?</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Identifica</h3><p>Reconoce el residuo que vas a desechar.</p></div>
+        <div class="step"><div class="num">2</div><h3>Consulta</h3><p>Revisa la señalización del recipiente correspondiente.</p></div>
+        <div class="step"><div class="num">3</div><h3>Escanea</h3><p>Usa el código QR si tienes dudas sobre la clasificación.</p></div>
+        <div class="step"><div class="num">4</div><h3>Clasifica</h3><p>Deposita el residuo en el contenedor adecuado.</p></div>
+        <div class="step"><div class="num">5</div><h3>Participa</h3><p>Registra una observación o sugerencia para mejorar el sistema.</p></div>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <h2>3. Simulador rápido de clasificación</h2>
+        <p class="muted">Selecciona un residuo y verifica en qué contenedor debería ir.</p>
+        <label for="residuo">Tipo de residuo</label>
+        <select id="residuo">
+          <option value="">Selecciona una opción</option>
+          <option value="verde">Botella plástica limpia</option>
+          <option value="verde">Cuaderno o papel usado</option>
+          <option value="marron">Cáscara de fruta</option>
+          <option value="negro">Envoltura de galleta</option>
+          <option value="rojo">Pila usada</option>
+        </select>
+        <button type="button" onclick="clasificarResiduo()">Ver resultado</button>
+        <div id="resultado" class="sim-result">Aquí aparecerá la recomendación.</div>
+      </div>
+
+      <div class="card">
+        <h2>4. Beneficios esperados</h2>
+        <ul>
+          <li>Mejor comprensión de la segregación de residuos.</li>
+          <li>Orientación inmediata mediante recursos digitales.</li>
+          <li>Participación estudiantil en la mejora continua.</li>
+          <li>Fortalecimiento de hábitos sostenibles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Registro de observaciones</h2>
+      <p class="muted">Este formulario funciona como demo y guarda la información en el navegador del equipo mediante almacenamiento local.</p>
+      <div class="two">
+        <div>
+          <label for="ubicacion">Ubicación de la estación</label>
+          <input id="ubicacion" placeholder="Ej.: Patio central" />
+          <label for="tipo">Tipo de observación</label>
+          <select id="tipo">
+            <option>Clasificación confusa</option>
+            <option>Falta de señalización</option>
+            <option>Recipiente insuficiente</option>
+            <option>Sugerencia de mejora</option>
+          </select>
+          <label for="detalle">Detalle</label>
+          <textarea id="detalle" rows="4" placeholder="Describe la observación..."></textarea>
+          <button type="button" onclick="guardarObservacion()">Guardar observación</button>
+        </div>
+        <div>
+          <h3>Observaciones registradas</h3>
+          <ul id="listaObs" class="obs-list"></ul>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>6. Código QR para compartir EcoJuli</h2>
+      <p class="muted">Cuando publiques esta página en un dominio público, aparecerá aquí el QR que dirige al enlace real. En una copia local no se genera un QR de acceso porque los celulares no pueden abrir un archivo de otro equipo.</p>
+      <div id="qr-publico" style="text-align:center"></div>
+    </section>
+  </main>
+
+  <footer>
+    Prototipo académico EcoJuli Integral · IES Público Juli · 2026
+  </footer>
+
+  <script>
+    const recomendaciones = {
+      verde: 'Depositar en el contenedor VERDE (aprovechables).',
+      negro: 'Depositar en el contenedor NEGRO (no aprovechables).',
+      marron: 'Depositar en el contenedor MARRÓN (orgánicos).',
+      rojo: 'Depositar en el contenedor ROJO (residuos peligrosos).'
+    };
+
+    function clasificarResiduo(){
+      const valor = document.getElementById('residuo').value;
+      const out = document.getElementById('resultado');
+      if(!valor){
+        out.textContent = 'Selecciona primero un tipo de residuo.';
+        return;
+      }
+      out.textContent = recomendaciones[valor];
+    }
+
+    function obtenerObs(){
+      return JSON.parse(localStorage.getItem('ecojuli_observaciones') || '[]');
+    }
+
+    function renderObs(){
+      const lista = document.getElementById('listaObs');
+      const datos = obtenerObs();
+      lista.innerHTML = '';
+      if(datos.length === 0){
+        lista.innerHTML = '<li class="muted">Aún no hay observaciones registradas.</li>';
+        return;
+      }
+      datos.forEach((o, i) => {
+        const li = document.createElement('li');
+        const encabezado = document.createElement('strong');
+        encabezado.textContent = `${i+1}. ${o.tipo} — ${o.ubicacion}`;
+        const descripcion = document.createElement('div');
+        descripcion.textContent = o.detalle;
+        li.append(encabezado, descripcion);
+        lista.appendChild(li);
+      });
+    }
+
+    function guardarObservacion(){
+      const ubicacion = document.getElementById('ubicacion').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const detalle = document.getElementById('detalle').value.trim();
+      if(!ubicacion || !detalle){
+        alert('Completa la ubicación y el detalle de la observación.');
+        return;
+      }
+      const datos = obtenerObs();
+      datos.push({ubicacion, tipo, detalle});
+      localStorage.setItem('ecojuli_observaciones', JSON.stringify(datos));
+      document.getElementById('ubicacion').value='';
+      document.getElementById('detalle').value='';
+      renderObs();
+      alert('Observación guardada correctamente.');
+    }
+
+    renderObs();
+
+    function mostrarQrPublico(){
+      const destino=document.getElementById('qr-publico');
+      if(!/^https?:$/.test(location.protocol) || ['localhost','127.0.0.1'].includes(location.hostname)){
+        destino.textContent='QR pendiente: publica esta página y vuelve a abrirla mediante su dirección web.';
+        return;
+      }
+      const url='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&data='+encodeURIComponent(location.href);
+      const img=document.createElement('img');
+      img.src=url;
+      img.alt='Código QR para abrir EcoJuli Integral';
+      img.style.maxWidth='260px';img.style.width='100%';
+      const link=document.createElement('a');
+      link.href=url;link.target='_blank';link.rel='noopener';
+      link.textContent='Abrir el código QR para guardarlo';
+      destino.append(img,document.createElement('br'),link);
+      const nota=document.createElement('p');nota.className='muted';
+      nota.textContent='El QR se dibuja mediante un servicio externo que recibe el enlace público de la página.';
+      destino.append(nota);
+    }
+    mostrarQrPublico();
+  </script>
+</body>
+</html>
